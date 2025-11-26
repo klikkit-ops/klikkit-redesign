@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Project | Klikkit</title>
+    <meta name="description"
+        content="Ready to dominate your market? Tell us about your project. Web Design, SEO, and CRO services.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .option-card {
+            background: #252525;
+            border: 1px solid #333;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover,
+        .option-card.selected {
+            border-color: var(--color-accent);
+            background: #333;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #333;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">KLIKKIT<span>.</span></a>
+                <div class="menu-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <div class="nav-links">
+                    <a href="method.html">The Method</a>
+                    <a href="services/web-design.html">Web Design</a>
+                    <a href="services/seo.html">SEO</a>
+                    <a href="services/cro.html">CRO</a>
+                    <a href="portfolio.html">Work</a>
+                    <a href="contact.html" class="btn">Get Your Free Audit</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-padding" style="padding-top: 150px; min-height: 100vh; display: flex; align-items: center;">
+        <div class="container" style="max-width: 800px;">
+
+            <div class="mb-2">
+                <h1 class="mb-1">Let's build something <span class="text-accent">great</span>.</h1>
+                <p style="color: var(--color-text-muted);">Tell us a bit about your goals.</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <form id="discoveryForm" onsubmit="return false;">
+
+                <!-- Step 1: Goal -->
+                <div class="form-step active" data-step="1">
+                    <h3 class="mb-1">What are you looking to achieve?</h3>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="option-card" onclick="selectOption(this, 'goal', 'New Website')">
+                            <strong style="display: block; color: #fff; margin-bottom: 0.5rem;">New Website</strong>
+                            <span style="font-size: 0.875rem; color: var(--color-text-muted);">I need a brand new site
+                                from scratch.</span>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'goal', 'Redesign')">
+                            <strong style="display: block; color: #fff; margin-bottom: 0.5rem;">Redesign</strong>
+                            <span style="font-size: 0.875rem; color: var(--color-text-muted);">My current site needs a
+                                major overhaul.</span>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'goal', 'SEO/Marketing')">
+                            <strong style="display: block; color: #fff; margin-bottom: 0.5rem;">SEO & Growth</strong>
+                            <span style="font-size: 0.875rem; color: var(--color-text-muted);">I need more traffic and
+                                leads.</span>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'goal', 'Other')">
+                            <strong style="display: block; color: #fff; margin-bottom: 0.5rem;">Other</strong>
+                            <span style="font-size: 0.875rem; color: var(--color-text-muted);">Something else.</span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="goal" id="input-goal">
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button type="button" class="btn" onclick="nextStep(2)">Next &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Budget -->
+                <div class="form-step" data-step="2">
+                    <h3 class="mb-1">What is your estimated budget?</h3>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="option-card" onclick="selectOption(this, 'budget', '$5k - $10k')">
+                            <strong style="color: #fff;">$5k - $10k</strong>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'budget', '$10k - $25k')">
+                            <strong style="color: #fff;">$10k - $25k</strong>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'budget', '$25k - $50k')">
+                            <strong style="color: #fff;">$25k - $50k</strong>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'budget', '$50k+')">
+                            <strong style="color: #fff;">$50k+</strong>
+                        </div>
+                    </div>
+                    <input type="hidden" name="budget" id="input-budget">
+                    <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(1)">&larr; Back</button>
+                        <button type="button" class="btn" onclick="nextStep(3)">Next &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Details -->
+                <div class="form-step" data-step="3">
+                    <h3 class="mb-1">Almost there. Who are we talking to?</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Your Name"
+                            style="width: 100%; padding: 1rem; background: #252525; border: 1px solid #333; color: #fff;"
+                            required>
+                        <input type="email" placeholder="Work Email"
+                            style="width: 100%; padding: 1rem; background: #252525; border: 1px solid #333; color: #fff;"
+                            required>
+                        <input type="text" placeholder="Company Website (Optional)"
+                            style="width: 100%; padding: 1rem; background: #252525; border: 1px solid #333; color: #fff;">
+                        <textarea placeholder="Anything else we should know?" rows="4"
+                            style="width: 100%; padding: 1rem; background: #252525; border: 1px solid #333; color: #fff;"></textarea>
+                    </div>
+                    <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(2)">&larr; Back</button>
+                        <button type="submit" class="btn" onclick="submitForm()">Submit Request</button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="form-step" data-step="success">
+                    <div
+                        style="text-align: center; padding: 3rem; background: #252525; border: 1px solid var(--color-accent);">
+                        <h3 class="mb-1 text-accent">Message Received.</h3>
+                        <p style="color: #fff;">We'll be in touch within 24 hours to schedule your discovery call.</p>
+                        <a href="index.html" class="btn" style="margin-top: 2rem;">Back to Home</a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+
+</html>
